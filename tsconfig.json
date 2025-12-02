@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    /* Base Options */
+    "target": "es2020",
+    "module": "commonjs",
+    "lib": ["es2020"],
+    "skipLibCheck": true,
+
+    /* Paths */
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    /* Strict Checks */
+    "strict": true,
+    "noImplicitAny": true,
+    
+    /* Module Interop */
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"], // Indique à TS de ne compiler que le dossier src
+  "exclude": ["node_modules", "dist"] // Dossiers à ignorer
+}

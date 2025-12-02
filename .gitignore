@@ -1,0 +1,14 @@
+# Exemple pour Node.js
+node_modules/
+.env
+.env.local
+*.log
+dist/
+build/
+
+# Exemple pour Python
+__pycache__/
+*.pyc
+venv/
+.env
+*.db

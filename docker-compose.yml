@@ -1,0 +1,40 @@
+# Version de docker-compose
+version: '3.8'
+
+# Définition des services (conteneurs)
+services:
+
+  # 1. Le service pour notre backend
+  backend:
+    build: . # Demande à Compose de construire l'image en utilisant le Dockerfile dans ce dossier
+    container_name: smarttasks-backend
+    ports:
+      - "5001:5000" # Mappe le port 5001 de votre machine au port 5000 du conteneur
+    environment:
+      # C'est ici qu'on DÉFINIT la variable d'environnement pour index.ts !
+      # 'mongo' est le nom du service de base de données ci-dessous.
+      - MONGO_URI=mongodb://mongo:27017/smarttasks
+    depends_on:
+      - mongo # Dit à ce service d'attendre que le service 'mongo' soit lancé
+    networks:
+      - smarttasks-network
+
+  # 2. Le service pour la base de données MongoDB
+  mongo:
+    image: mongo:latest # Utilise l'image officielle de MongoDB
+    container_name: smarttasks-mongo
+    ports:
+      - "27018:27017" # Mappe le port Mongo pour qu'on puisse y accéder avec Compass
+    volumes:
+      - mongo-data:/data/db # Rend les données persistantes (même si on arrête le conteneur)
+    networks:
+      - smarttasks-network
+
+# Définit un volume nommé pour la persistance des données
+volumes:
+  mongo-data:
+
+# Définit le réseau partagé
+networks:
+  smarttasks-network:
+    driver: bridge
